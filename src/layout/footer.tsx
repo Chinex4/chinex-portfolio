@@ -1,18 +1,38 @@
-import Logo from "@/components/logo";
+import useAnchorScroll from "@/hooks/useAnchorScroll";
+import { SOCIAL_LINKS } from "@/pages/constant";
 
 const Footer = () => {
+  const scrollTo = useAnchorScroll();
+
   return (
-    <footer className="border-t border-white/10">
-      <div className="container flex flex-col items-center justify-between gap-5 py-8 text-center sm:flex-row sm:text-left">
-        <Logo className="justify-center sm:justify-start" />
-        <div className="flex flex-col gap-2 sm:items-end">
-          <span className="text-zinc-500">
-            Copyright © Chinaza Okuefuna {new Date().getFullYear()}. All rights reserved.
-          </span>
-          <span className="text-sm font-medium text-zinc-400">
-            Built with React, Tailwind, and focused product taste.
-          </span>
+    <footer className="relative overflow-hidden border-t border-bone/10 pt-16">
+      <div className="container flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+        <div className="hud flex flex-col gap-2 text-bone/40">
+          <span>© {new Date().getFullYear()} Chinaza Okuefuna</span>
+          <span>Designed & engineered in Nigeria</span>
         </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          {SOCIAL_LINKS.map((item) => (
+            <a
+              key={item.link}
+              href={item.link}
+              target="_blank"
+              rel="noreferrer"
+              className="hud text-bone/60 transition-colors hover:text-flare"
+            >
+              {item.name} ↗
+            </a>
+          ))}
+          <a href="#hero" onClick={(event) => scrollTo(event)} className="hud text-bone transition-colors hover:text-flare">
+            Back to orbit ↑
+          </a>
+        </div>
+      </div>
+      <div
+        aria-hidden="true"
+        className="outline-text pointer-events-none mt-10 select-none whitespace-nowrap text-center font-sans text-[24vw] font-semibold leading-[0.78] tracking-[-0.06em]"
+      >
+        CHINEX
       </div>
     </footer>
   );

@@ -1,72 +1,128 @@
-import CustomLink from "@/components/link";
-import Title from "@/components/title";
-import { TECH_STACKS_TOOLS } from "@/pages/constant";
+import { Fragment, useEffect, useRef } from "react";
+import gsap from "gsap";
+import Marquee from "@/components/marquee";
+import SectionLabel from "@/components/section-label";
+
+type Segment = string | { text: string; href: string } | { em: string };
+
+// The statement, word by word. Links and italic accents stay intact.
+const STATEMENT: Segment[] = [
+  "I'm Chinaza, a full-stack engineer who turns rough ideas into products people trust: from a",
+  { text: "live streaming platform", href: "https://xilolo.com/" },
+  "to a",
+  { text: "crypto exchange", href: "https://www.bitspotexchange.com/" },
+  ", plus inventory systems and apps in your pocket. I care about the",
+  { em: "details users feel" },
+  "but never notice, and the architecture that keeps them fast.",
+];
+
+const CAPABILITIES = [
+  {
+    index: "A",
+    title: "Web platforms",
+    body: "Marketing sites to complex dashboards. Fast, accessible, and animated with intent.",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind"],
+  },
+  {
+    index: "B",
+    title: "Mobile apps",
+    body: "Cross-platform iOS and Android apps, shipped to the stores, with payments, push and offline states.",
+    tags: ["React Native", "Expo", "Redux", "REST"],
+  },
+  {
+    index: "C",
+    title: "Backend systems",
+    body: "APIs, auth, queues and databases that hold up when real users arrive.",
+    tags: ["Node.js", "Laravel", "PHP", "Firebase"],
+  },
+];
 
 const AboutSection = () => {
+  const textRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.to(el.querySelectorAll(".reveal-word"), {
+        opacity: 1,
+        stagger: 0.1,
+        ease: "none",
+        scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true },
+      });
+    }, el);
+    return () => ctx.revert();
+  }, []);
+
+  const words = (text: string, className = "") =>
+    text.split(" ").filter(Boolean).map((word, idx) => (
+      <Fragment key={`${word}-${idx}`}>
+        <span className={`reveal-word ${className}`}>{word}</span>{" "}
+      </Fragment>
+    ));
+
   return (
-    <section id="about" className="container section-shell animate-fade-in pt-28">
-      <div className="responsive-panel overflow-hidden rounded-none sm:rounded-[2rem] sm:p-10 md:p-12">
-        <div className="mb-10 grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.28em] text-orange-soft">
-              About
-            </p>
-            <Title title="About Me" />
-          </div>
-          <div className="flex flex-col gap-5 text-base leading-8 text-zinc-300 sm:text-lg">
-            <p>
-              My name is <span className="font-semibold text-zinc-50">Chinaza</span>.
-              I’m a full-stack mobile engineer and web developer building
-              scalable, high-quality products across web, mobile, and backend
-              systems.
-            </p>
-            <p>
-              I specialize in React, React Native, Node.js, Laravel, PHP, CSS,
-              and Tailwind, with enough product sense to care about performance,
-              interaction quality, and the details users actually feel. My work
-              ranges from a{" "}
-              <CustomLink
-                href="https://www.zagasm.com/"
-                text="social media platform"
-                target="_blank"
-                withIcon
-              />{" "}
-              to a{" "}
-              <CustomLink
-                href="https://www.bitspotexchange.com/"
-                text="crypto exchange platform"
-                target="_blank"
-                withIcon
-              />
-              .
-            </p>
-          </div>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {TECH_STACKS_TOOLS.map((tech, idx) => (
+    <section id="about" className="relative pt-32 md:pt-48">
+      <div className="container">
+        <SectionLabel index="01" title="Transmission" caption="About" />
+
+        <p
+          ref={textRef}
+          className="mt-14 max-w-6xl text-[8.6vw] font-medium leading-[1.06] tracking-[-0.035em] text-bone sm:text-5xl md:text-6xl lg:text-[4.6rem]"
+        >
+          {STATEMENT.map((segment, idx) => {
+            if (typeof segment === "string") {
+              // punctuation that follows a link hugs it: "exchange," not "exchange ,"
+              const hug = /^[,.;:]/.test(segment) ? segment[0] : "";
+              const rest = hug ? segment.slice(1) : segment;
+              return (
+                <Fragment key={idx}>
+                  {hug ? <span className="reveal-word -ml-[0.25em]">{hug}</span> : null}
+                  {hug ? " " : null}
+                  {words(rest)}
+                </Fragment>
+              );
+            }
+            if ("em" in segment)
+              return <Fragment key={idx}>{words(segment.em, "font-serif font-normal italic text-ember")}</Fragment>;
+            return (
+              <Fragment key={idx}>
+                <a href={segment.href} target="_blank" rel="noreferrer" className="link !whitespace-normal" data-cursor="Visit">
+                  {words(segment.text)}
+                </a>{" "}
+              </Fragment>
+            );
+          })}
+        </p>
+
+        <div className="mt-24 grid border-t border-bone/10 md:grid-cols-3">
+          {CAPABILITIES.map((cap) => (
             <div
-              key={idx}
-              className="border-t border-white/10 py-6 transition-all duration-300 first:border-t-0 sm:rounded-3xl sm:border sm:bg-white/[.04] sm:p-6 sm:hover:border-orange-soft/40 sm:hover:bg-white/[.065]"
+              key={cap.title}
+              className="group relative border-b border-bone/10 py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
             >
-              <h3 className="mb-5 text-lg font-bold text-zinc-50 sm:text-xl">
-                {tech.title}:
+              <div className="hud flex items-center justify-between text-bone/40">
+                <span>Module {cap.index}</span>
+                <span className="text-flare opacity-0 transition-opacity duration-300 group-hover:opacity-100">● Active</span>
+              </div>
+              <h3 className="mt-8 text-3xl font-medium tracking-tight text-bone transition-transform duration-500 group-hover:translate-x-2">
+                {cap.title}
               </h3>
-              <div className="flex flex-wrap gap-3">
-                {tech.collections.map((item, collectionIdx) => (
-                  <div
-                    key={collectionIdx}
-                    className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[.035] px-3 py-2 sm:bg-dark/50"
-                  >
-                    <item.icon width={20} height={20} />
-                    <span className="text-sm font-medium text-zinc-300">
-                      {item.name}
-                    </span>
-                  </div>
+              <p className="mt-4 max-w-sm leading-relaxed text-bone/55">{cap.body}</p>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {cap.tags.map((tag) => (
+                  <span key={tag} className="hud rounded-full border border-bone/10 px-3 py-1.5 !text-[10px] text-bone/60">
+                    {tag}
+                  </span>
                 ))}
               </div>
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-24 border-y border-bone/10">
+        <Marquee />
       </div>
     </section>
   );

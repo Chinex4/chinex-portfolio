@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -17,138 +16,239 @@
 }
 
 ::selection {
-  background-color: $strong-orange;
-  color: $dark;
+  background-color: $flare;
+  color: $void;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background-image: url(../noise.png);
-  background-repeat: repeat;
-  background-size: 250px 250px;
+  background: $void;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d36;
+  border-radius: 99px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #71717a;
+html {
+  background: $void;
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(255, 90, 31, 0.18), transparent 34rem),
-    radial-gradient(circle at 85% 12%, rgba(99, 102, 241, 0.16), transparent 28rem),
-    linear-gradient(135deg, #07080d 0%, #0c1019 45%, #08090f 100%);
-  color: $white;
-  font-size: 14px;
-  font-family: "Manrope", "Rubik", sans-serif;
+  background: $void;
+  color: $bone;
+  font-size: 15px;
+  font-family: "Geist", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 
-  &:before {
+  // film grain over everything
+  &::before {
     content: "";
     position: fixed;
     inset: 0;
     background-image: url(../noise.png);
     background-repeat: repeat;
-    background-size: 250px 250px;
-    opacity: 0.5;
+    background-size: 220px 220px;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
     pointer-events: none;
-    z-index: 999999;
-  }
-}
-
-.link {
-  color: $strong-orange;
-
-  span {
-    position: relative;
-    &::before {
-      content: "";
-      position: absolute;
-      bottom: 2px;
-      left: 0;
-      right: 0;
-      height: 0.5px;
-      background-color: $strong-orange;
-      transform-origin: right;
-      transform: scaleX(0);
-      transition: transform 0.5s cubic-bezier(1, 0.18, 0.6, 1.1);
-    }
-  }
-
-  &:hover,
-  &:focus {
-    span::before {
-      transform-origin: left;
-      transform: scaleX(1);
-    }
+    z-index: 9990;
   }
 }
 
 .container {
   $root-padding: 20px;
   width: 100%;
-  max-width: calc(1180px + $root-padding * 2);
+  max-width: calc(1280px + $root-padding * 2);
   margin: 0 auto;
   padding-left: $root-padding;
   padding-right: $root-padding;
+
+  @media (min-width: 768px) {
+    padding-left: 40px;
+    padding-right: 40px;
+    max-width: calc(1280px + 80px);
+  }
 }
 
-.section-shell {
+// Mono HUD labels
+.hud {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+// Faint blueprint grid
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(236, 232, 223, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 223, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+// Inline text link
+.link {
   position: relative;
-  isolation: isolate;
+  color: $bone;
+  white-space: nowrap;
+  background-image: linear-gradient($flare, $flare);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    color 0.3s ease,
+    background-size 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+
+  &:hover,
+  &:focus-visible {
+    color: $ember;
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
 }
 
-.section-shell::before {
-  content: "";
-  position: absolute;
-  inset: -4rem 1rem auto auto;
-  width: 18rem;
-  height: 18rem;
-  border-radius: 999px;
-  background: rgba(255, 90, 31, 0.08);
-  filter: blur(48px);
-  z-index: -1;
-}
+// ---------- Eclipse planet ----------
+.eclipse {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
 
-.glass-panel {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
-    rgba(7, 8, 13, 0.72);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
-  backdrop-filter: blur(24px);
-}
-
-.responsive-panel {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.responsive-card {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-@media (min-width: 640px) {
-  .responsive-panel,
-  .responsive-card {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  &__corona {
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
     background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
-      rgba(7, 8, 13, 0.72);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
-    backdrop-filter: blur(24px);
+      radial-gradient(circle, transparent 47%, rgba(255, 90, 31, 0.55) 50%, rgba(255, 140, 80, 0.18) 56%, transparent 68%);
+    filter: blur(14px);
+  }
+
+  &__flare {
+    position: absolute;
+    inset: -40%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 90, 31, 0.16), transparent 60%);
+    filter: blur(30px);
+  }
+
+  &__rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 210deg,
+      rgba(255, 177, 153, 0.95),
+      rgba(255, 90, 31, 0.35) 18%,
+      transparent 32%,
+      transparent 68%,
+      rgba(143, 214, 255, 0.25) 84%,
+      rgba(255, 177, 153, 0.95)
+    );
+    filter: blur(2px);
+  }
+
+  &__body {
+    position: absolute;
+    inset: 1.5px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 25%, #15171f 0%, #07080c 45%, #030304 100%);
+    box-shadow:
+      inset 18px 14px 50px rgba(255, 120, 60, 0.12),
+      inset -30px -30px 80px rgba(0, 0, 0, 0.9);
+  }
+}
+
+// ---------- Marquee ----------
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+// ---------- Word reveal ----------
+.reveal-word {
+  display: inline-block;
+  opacity: 0.14;
+  transition: opacity 0.2s linear;
+  will-change: opacity;
+}
+
+// ---------- Project stack ----------
+.stack-card {
+  transform-origin: 50% 0%;
+}
+
+// ---------- Custom cursor ----------
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9995;
+  border-radius: 999px;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: $flare;
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgba(236, 232, 223, 0.35);
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+    height 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+    margin 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+
+  span {
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $void;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &.is-active {
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+    background: $bone;
+    border-color: transparent;
+
+    span {
+      opacity: 1;
+    }
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
   }
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 232, 223, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -159,5 +259,8 @@ body {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
+  }
+  .reveal-word {
+    opacity: 1 !important;
   }
 }

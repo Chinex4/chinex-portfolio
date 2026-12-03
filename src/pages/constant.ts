@@ -21,17 +21,25 @@ import {
   VscodeIcon,
 } from "@/assets/icons";
 
+export const RESUME_URL =
+  "https://docs.google.com/document/d/1AVOsIOE-4BPcAglB5EQkiMJ-1Y59njIuj29c86CYAMA/edit?usp=sharing";
+export const CALENDLY_URL = "https://calendly.com/chinazaokuefuna5";
+export const EMAIL = "chinazaokuefuna5@gmail.com";
+export const PHONE = { label: "+234 704 993 8128", href: "tel:+2347049938128" };
 
 export const SOCIAL_LINKS = [
   {
+    name: "GitHub",
     link: "https://github.com/chinex4",
     icon: GithubIcon,
   },
   {
+    name: "LinkedIn",
     link: "https://www.linkedin.com/in/chinaza-okuefuna",
     icon: LinkedinIcon,
   },
   {
+    name: "X / Twitter",
     link: "https://twitter.com/chinexdev",
     icon: TwitterXIcon,
   },
@@ -71,6 +79,33 @@ export const TECH_STACKS_TOOLS = [
 ];
 export const PROJECTS = [
   {
+    name: "CybBlend Marketing Automation Platform",
+    image: "/images/cybblend.png",
+    desc: "An AI-powered marketing automation platform where teams describe a task once, review the generated plan, and run it on a schedule, with conditions, branching, loops, email approvals, and usage metering built in.",
+    date: "2026",
+    stacks: ["Next.js", "Typescript", "Tailwind CSS", "AI", "REST API"],
+    live: "https://cybblend.com",
+    code: "#",
+  },
+  {
+    name: "ElectriKa Electrical Services App",
+    image: "/images/electrika.png",
+    desc: "An installable web app for electrical care in Enugu: emergency call-outs, repairs, design and build, a certified parts shop, care plans, live technician tracking, and English/Igbo language support.",
+    date: "2026",
+    stacks: ["Django", "Python", "Tailwind CSS", "PostgreSQL", "Celery", "PWA"],
+    live: "https://electrika.ng",
+    code: "#",
+  },
+  {
+    name: "MNIGS Engineering Services Website",
+    image: "/images/mnigs.png",
+    desc: "Corporate website for an engineering firm covering electrical services, renewable energy, building automation, and the MNIGS Academy technical training programme.",
+    date: "2026",
+    stacks: ["Next.js", "React.js", "Typescript", "Tailwind CSS", "MongoDB"],
+    live: "https://mnigs.ng",
+    code: "#",
+  },
+  {
     name: "Xilolo Live streaming Platform",
     image: "/images/xilolo.png", // import your image
     desc: "A live streaming platform built with React.js and Tailwind CSS, featuring real-time video streaming, user interactions, and a sleek interface.",
@@ -98,15 +133,6 @@ export const PROJECTS = [
     code: "https://github.com/chinex4/talento",
   },
   {
-    name: "Zagasm Memes Social Media Platform",
-    image: "/images/zagasm.png", // import your image
-    desc: "A social media platform built with React.js and Tailwind CSS, featuring user profiles, post creation, commenting, liking, and real-time updates.",
-    date: "2026",
-    stacks: ["React.js", "Tailwind CSS", "Redux", "Material UI", "JavaScript", "REST API"],
-    live: "https://zagasm.com",
-    code: "#",
-  },
-  {
     name: "Grovine Landing Page",
     image: "/images/grovine.png", // import your image
     desc: "A landing page built with React.js and Tailwind CSS, featuring a modern design, responsive layout, and smooth animations to showcase the Grovine app.",
@@ -114,15 +140,6 @@ export const PROJECTS = [
     stacks: ["React.js", "Tailwind CSS", "Redux", "Material UI", "Framer Motion", "Typescript"],
     live: "https://grovine.ng",
     code: "https://github.com/Chinex4/grovine-web",
-  },
-  {
-    name: "Spitchlabs AI-Powered Speech Analytics Platform",
-    image: "/images/spitch.png", // import your image
-    desc: "An AI-powered speech analytics platform built with Next.js and Tailwind CSS, featuring real-time transcription, sentiment analysis, and detailed reporting.",
-    date: "2025",
-    stacks: ["Next.js", "Tailwind CSS", "Typescript", "REST API"],
-    live: "https://spitchlabs.com",
-    code: "#",
   },
   {
     name: "Foodhut Landing Page",

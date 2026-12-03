@@ -1,45 +1,34 @@
-import { useEffect, useState } from "react";
-import { useLenis } from "@studio-freight/react-lenis";
+import { useEffect, useRef, useState } from "react";
 
+/** Hides the bar when scrolling down, tracks which section is in view. */
 export default () => {
-  const lenis = useLenis();
-  const margin = "20px";
-
-  const [offset, setOffset] = useState(0);
-  const [top, setTop] = useState(margin);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
   const [menu, setMenu] = useState(false);
+  const last = useRef(0);
 
   useEffect(() => {
-    window.onscroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY > offset) {
-        setTop("-84px"); // The Header height: 64px + Top: 20px === 84px
-      } else {
-        setTop(margin);
-      }
-      setOffset(scrollY);
-      handleScroll(scrollY);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setHidden(y > last.current && y > 120);
+      setScrolled(y > 40);
+      last.current = y;
+
+      let current = "";
+      document.querySelectorAll<HTMLElement>("main section[id]").forEach((section) => {
+        if (y >= section.offsetTop - window.innerHeight * 0.4) current = section.id;
+      });
+      setActive(current);
     };
-  }, [offset]);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const handleScroll = (scrollY: number) => {
-    const sections = document.querySelectorAll("section");
-    const navLinks = document.querySelectorAll("header nav a");
-    sections.forEach((sec) => {
-      const offset = sec.offsetTop - 150;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute("id");
-      if (scrollY >= offset && scrollY < offset + height) {
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-          const element = document.querySelector(`header nav a[href*="${id}"]`);
-          if (element) {
-            element.classList.add("active");
-          }
-        });
-      }
-    });
-  };
+  useEffect(() => {
+    document.documentElement.style.overflow = menu ? "hidden" : "";
+  }, [menu]);
 
-  return { menu, top, margin, setMenu, lenis };
+  return { hidden: hidden && !menu, scrolled, active, menu, setMenu };
 };

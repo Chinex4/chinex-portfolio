@@ -1,88 +1,114 @@
-import { SOCIAL_LINKS } from "@/pages/constant";
-import CustomButton from "../button";
+import Starfield from "@/components/starfield";
+import useAnchorScroll from "@/hooks/useAnchorScroll";
+import { Mobile_APP, PROJECTS } from "@/pages/constant";
 
-const HeroSection = () => {
-  return (
-    <section id="hero" className="container section-shell flex min-h-screen items-center pt-28">
-      <div className="grid w-full items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
-        <div className="hero-content flex flex-col items-start gap-6">
-          <div className="animate-fade-in inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-zinc-300 shadow-lg shadow-black/10 backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-orange-strong shadow-[0_0_24px_rgba(255,90,31,.9)]" />
-            Available for product builds and mobile app work
-          </div>
-          <div className="space-y-4">
-            <h1 className="text-balance text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl xl:text-8xl">
-              <span className="block overflow-hidden pb-1">
-                <span className="block animate-title will-change-transform">
-                  Chinaza
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span className="block animate-title will-change-transform [animation-delay:120ms]">
-                  Okuefuna
-                </span>
-              </span>
-            </h1>
-            <h2 className="animate-fade-in max-w-3xl text-2xl font-semibold text-zinc-200 sm:text-3xl">
-              Full-stack mobile engineer building polished web and app experiences.
-            </h2>
-          </div>
-          <p className="animate-fade-in max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
-            I design and engineer scalable digital products across React,
-            React Native, Node.js, Laravel, and modern frontend systems with a
-            focus on speed, usability, and clean execution.
-          </p>
-          <div className="animate-fade-in flex flex-col gap-4 sm:flex-row">
-            <CustomButton text="View Projects" href="#projects" size="md" rounded />
-            <a
-              href="#contact"
-              className="flex h-12 cursor-pointer items-center justify-center rounded-full border border-white/15 px-8 font-semibold text-zinc-100 transition-all duration-300 hover:border-orange-soft hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-soft"
-            >
-              Start a Conversation
-            </a>
-          </div>
-          <div className="animate-fade-in mt-3 flex gap-4">
-          {SOCIAL_LINKS.map((item, idx) => (
-            <a
-              href={item.link}
-              key={idx}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-all duration-300 hover:border-orange-soft hover:text-orange-soft hover:shadow-lg hover:shadow-orange-strong/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-soft"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <item.icon width={20} height={20} />
-            </a>
-          ))}
+const ORBITS = [
+  { label: "Web", size: "118%", duration: "38s", delay: "0s" },
+  { label: "Mobile", size: "146%", duration: "56s", delay: "-20s" },
+  { label: "Backend", size: "176%", duration: "80s", delay: "-48s" },
+];
+
+const Eclipse = () => (
+  <div className="relative aspect-square w-full" aria-hidden="true">
+    {/* orbits with satellites */}
+    {ORBITS.map((orbit) => (
+      <div
+        key={orbit.label}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        style={{ width: orbit.size, height: orbit.size }}
+      >
+        <div className="absolute inset-0 rounded-full border border-dashed border-bone/[.09]" />
+        <div
+          className="absolute inset-0 animate-spin"
+          style={{ animationDuration: orbit.duration, animationDelay: orbit.delay }}
+        >
+          <div className="absolute left-1/2 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-bone shadow-[0_0_14px_rgba(236,232,223,.9)]" />
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-md animate-fade-in lg:max-w-none">
-          <div className="absolute -inset-6 animate-pulse-glow rounded-[2rem] bg-orange-strong/20 blur-3xl" />
-          <div className="responsive-panel relative overflow-hidden rounded-none p-0 sm:rounded-[2rem] sm:p-6">
-            <div className="absolute right-8 top-8 h-24 w-24 rounded-full bg-orange-strong/20 blur-2xl" />
-            <div className="relative rounded-none border-t border-white/10 bg-transparent py-6 sm:rounded-[1.5rem] sm:border sm:bg-dark/70 sm:p-6">
-              <div className="mb-8 flex items-center justify-between">
-                <span className="text-sm font-medium text-zinc-400">Product engineer</span>
-                <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
-                  Online
-                </span>
-              </div>
-              <div className="space-y-5">
-                {[
-                  ["20+", "shipped products"],
-                  ["React + React Native", "frontend systems"],
-                  ["Node.js + Laravel", "backend systems"],
-                ].map(([value, label]) => (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-white/10 bg-white/[.035] p-5 transition-all duration-300 hover:border-orange-soft/50 hover:bg-white/[.075]"
-                  >
-                    <div className="text-2xl font-extrabold text-white">{value}</div>
-                    <div className="mt-1 text-sm text-zinc-400">{label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      </div>
+    ))}
+    <div className="eclipse absolute inset-0">
+      <div className="eclipse__flare animate-corona" />
+      <div className="eclipse__corona animate-corona" />
+      <div className="eclipse__rim animate-spin-slow" />
+      <div className="eclipse__body" />
+    </div>
+  </div>
+);
+
+const HeroSection = () => {
+  const scrollTo = useAnchorScroll();
+
+  return (
+    <section id="hero" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <Starfield className="absolute inset-0 h-full w-full" />
+      <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-void to-transparent" />
+
+      {/* Planet */}
+      <div className="pointer-events-none absolute right-[-30vw] top-[18%] w-[88vw] animate-fade-in [animation-delay:300ms] sm:right-[-14vw] sm:w-[62vw] lg:right-[4vw] lg:top-1/2 lg:w-[34vw] lg:-translate-y-[46%]">
+        <Eclipse />
+      </div>
+
+      <div className="container relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32 md:justify-center md:pb-16">
+        <p className="hud mb-8 flex animate-fade-in items-center gap-3 text-bone/55">
+          <span className="text-flare">//</span> Full-stack mobile & web engineer
+          <span className="hidden h-px w-16 bg-bone/20 sm:block" />
+          <span className="hidden sm:inline">Nigeria · Remote</span>
+        </p>
+
+        <h1 className="text-[17vw] font-semibold leading-[0.84] tracking-[-0.055em] text-bone sm:text-[13vw] lg:text-[10.5vw] xl:text-[150px]">
+          <span className="block overflow-hidden pb-[0.06em]">
+            <span className="block animate-title">Chinaza</span>
+          </span>
+          <span className="block overflow-hidden pb-[0.1em] pl-[0.6em]">
+            <span className="block animate-title font-serif font-normal italic tracking-[-0.02em] text-ember [animation-delay:120ms]">
+              Okuefuna<span className="text-flare">.</span>
+            </span>
+          </span>
+        </h1>
+
+        <div className="mt-10 grid animate-fade-in gap-10 [animation-delay:400ms] md:grid-cols-[minmax(0,460px)_auto] md:items-end md:gap-16">
+          <p className="max-w-md text-base leading-relaxed text-bone/65 sm:text-lg">
+            I build products that feel{" "}
+            <em className="font-serif text-xl italic text-bone sm:text-2xl">weightless</em> to use,
+            from web platforms to mobile apps and the systems underneath, in React, React Native,
+            Node.js and Laravel.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              onClick={(event) => scrollTo(event)}
+              data-cursor="Go"
+              className="group flex h-14 items-center gap-4 rounded-full bg-bone pl-7 pr-2 font-medium text-void transition-colors duration-300 hover:bg-flare"
+            >
+              Explore the work
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-void text-bone transition-transform duration-500 group-hover:rotate-45">
+                ↓
+              </span>
+            </a>
+            <a
+              href="#contact"
+              onClick={(event) => scrollTo(event)}
+              className="flex h-14 items-center rounded-full border border-bone/20 px-7 font-medium text-bone transition-colors duration-300 hover:border-bone/60"
+            >
+              Open a channel
+            </a>
           </div>
+        </div>
+
+        <div className="mt-16 grid animate-fade-in grid-cols-3 gap-4 border-t border-bone/10 pt-6 [animation-delay:600ms] md:mt-20">
+          {[
+            ["20+", "Products shipped"],
+            [String(PROJECTS.length).padStart(2, "0"), "Live web platforms"],
+            [String(Mobile_APP.length).padStart(2, "0"), "Mobile apps shipped"],
+          ].map(([value, label]) => (
+            <div key={label}>
+              <div className="text-2xl font-semibold tracking-tight text-bone sm:text-4xl">{value}</div>
+              <div className="hud mt-2 !text-[10px] text-bone/45 sm:!text-[11px]">{label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

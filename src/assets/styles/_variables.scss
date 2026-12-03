@@ -1,5 +1,13 @@
 // COLORS
+$void: #05060a;
+$ink: #0b0d14;
+$bone: #ece8df;
+$flare: #ff5a1f;
+$ember: #ffb199;
+$ion: #8fd6ff;
+
+// legacy aliases
 $black: #000;
-$dark: #0a0a0a;
+$dark: $void;
 $white: #fff;
-$strong-orange: #ca3300;
+$strong-orange: $flare;
